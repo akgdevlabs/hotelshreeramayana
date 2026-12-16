@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Hotel Ramayana Ambikapur - modern comfort, swimming pool, rooftop cafe and banquet halls in the heart of Chhattisgarh.">
+	<title>Hotel Ramayana | Ambikapur</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="preload" as="image" href="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1400&q=75">
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--ink: #14231e;
+			--muted: #5c6b65;
+			--paper: #ffffff;
+			--sand: #f5f2ea;
+			--sage: #e9f2ee;
+			--linen: #f4f1ea;
+			--forest: #0f3d33;
+			--forest-2: #165a49;
+			--gold: #c8923e;
+			--gold-light: #e5c17b;
+			--line: rgba(20, 35, 30, .10);
+			--shadow-sm: 0 8px 24px rgba(15, 61, 51, .06);
+			--shadow-md: 0 18px 48px rgba(15, 61, 51, .12);
+			--radius: 18px;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: 'DM Sans', sans-serif;
+			line-height: 1.6;
+			overflow-x: hidden;
+			-webkit-font-smoothing: antialiased;
+		}
+		img { max-width: 100%; display: block; }
+		a { color: inherit; text-decoration: none; }
+		button { color: inherit; font: inherit; cursor: pointer; }
+		.shell { width: min(1200px, calc(100% - 40px)); margin: auto; }
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			color: var(--gold);
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .18em;
+			text-transform: uppercase;
+		}
+		h1, h2, h3, p { margin-top: 0; }
+		h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.12; font-weight: 600; }
+		h2 { font-size: clamp(2.1rem, 4.5vw, 3.8rem); margin-bottom: 16px; letter-spacing: -.025em; }
+		.section-intro { max-width: 540px; color: var(--muted); font-size: .98rem; }
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			border: 1px solid transparent;
+			border-radius: 999px;
+			padding: 13px 24px;
+			font-size: .82rem;
+			font-weight: 700;
+			letter-spacing: .04em;
+			transition: transform .22s, background .22s, box-shadow .22s, border-color .22s;
+		}
+		.btn:hover { transform: translateY(-2px); }
+		.btn-dark { background: var(--forest); color: #fff; box-shadow: 0 10px 24px rgba(15, 61, 51, .22); }
+		.btn-dark:hover { background: var(--forest-2); }
+		.btn-gold { background: var(--gold); color: #fff; box-shadow: 0 10px 24px rgba(200, 146, 62, .28); }
+		.btn-gold:hover { background: #b58131; }
+		.btn-light { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.45); color: #fff; backdrop-filter: blur(6px); }
+		.btn-light:hover { background: rgba(255,255,255,.25); }
+		.btn-outline { background: #fff; border-color: var(--line); color: var(--forest); }
+		.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+		.btn-arrow { font-size: 1.05rem; line-height: 0; }
+
+		/* ---------- HEADER ---------- */
+		.site-header {
+			position: fixed;
+			z-index: 40;
+			top: 0;
+			width: 100%;
+			color: #fff;
+			transition: background .3s, color .3s, box-shadow .3s, border-color .3s;
+			border-bottom: 1px solid rgba(255,255,255,.12);
+		}
+		.site-header.is-scrolled {
+			background: rgba(255, 255, 255, .94);
+			backdrop-filter: blur(12px);
+			color: var(--ink);
+			border-bottom-color: var(--line);
+			box-shadow: 0 6px 24px rgba(15, 61, 51, .07);
+		}
+		.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; }
+		.brand { display: flex; align-items: center; gap: 12px; }
+		.brand-mark {
+			display: grid;
+			place-items: center;
+			width: 40px;
+			height: 40px;
+			border: 1.5px solid var(--gold);
+			border-radius: 50%;
+			color: var(--gold);
+			font-family: 'Playfair Display', serif;
+			font-size: 1.15rem;
+			font-weight: 700;
+			flex-shrink: 0;
+		}
+		.brand-name { font-family: 'Playfair Display', serif; font-size: 1.12rem; line-height: 1.05; font-weight: 600; }
+		.brand-name small { display: block; color: var(--gold); font: 700 .52rem 'DM Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; margin-top: 2px; }
+		.main-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+		.main-nav a { opacity: .86; transition: opacity .2s, color .2s; }
+		.main-nav a:hover { color: var(--gold); opacity: 1; }
+		.menu-toggle { display: none; border: 0; background: none; font-size: 1.6rem; }
+		.main-nav .nav-accent { color: var(--gold); opacity: 1; }
+
+		/* ---------- HERO ---------- */
+		.hero {
+			display: grid;
+			min-height: 720px;
+			place-items: center;
+			position: relative;
+			overflow: hidden;
+			color: #fff;
+			background: #0d241e;
+		}
+		.hero-slides { position: absolute; inset: 0; }
+		.hero-slide {
+			position: absolute;
+			inset: 0;
+			opacity: 0;
+			background-position: center;
+			background-size: cover;
+			transform: scale(1.04);
+			transition: opacity 1.2s ease, transform 7s ease;
+		}
+		.hero-slide:after {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(90deg, rgba(9,28,23,.88) 0%, rgba(9,28,23,.52) 55%, rgba(9,28,23,.22));
+			content: '';
+		}
+		.hero-slide.active { opacity: 1; transform: scale(1); }
+		.hero-slide:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=78'); }
+		.hero-slide:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=78'); }
+		.hero-slide:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=78'); }
+		.hero-content { z-index: 2; width: min(1200px, calc(100% - 40px)); margin-top: 56px; }
+		.hero-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 7px 14px;
+			border-radius: 999px;
+			background: rgba(255,255,255,.12);
+			border: 1px solid rgba(255,255,255,.25);
+			color: #f4dca8;
+			font-size: .72rem;
+			font-weight: 700;
+			letter-spacing: .16em;
+			text-transform: uppercase;
+			backdrop-filter: blur(6px);
+		}
+		.hero h1 { max-width: 720px; margin: 20px 0; font-size: clamp(3rem, 7.5vw, 6.6rem); letter-spacing: -.045em; }
+		.hero-copy { max-width: 460px; color: rgba(255,255,255,.84); font-size: 1.05rem; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+		.hero-controls {
+			position: absolute;
+			z-index: 3;
+			right: max(24px, calc((100vw - 1200px) / 2));
+			bottom: 30px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+		.slide-arrow {
+			display: grid;
+			place-items: center;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			border: 1px solid rgba(255,255,255,.5);
+			background: rgba(10, 28, 23, .35);
+			color: #fff;
+			font-size: 1.1rem;
+			transition: background .2s;
+		}
+		.slide-arrow:hover { background: var(--gold); border-color: var(--gold); }
+		.slide-dots { display: flex; gap: 6px; margin: 0 6px; }
+		.slide-dot { width: 24px; height: 3px; border: 0; border-radius: 99px; padding: 0; background: rgba(255,255,255,.4); }
+		.slide-dot.active { background: var(--gold); width: 34px; }
+
+		/* ---------- WELCOME (WHITE) ---------- */
+		.welcome {
+			display: grid;
+			grid-template-columns: 1fr 1.05fr;
+			gap: clamp(36px, 7vw, 100px);
+			align-items: center;
+			padding: 110px 0;
+			background: var(--paper);
+		}
+		.welcome-image-wrap { position: relative; padding: 18px 0 0 18px; }
+		.welcome-image-wrap:before {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 88%;
+			height: 88%;
+			border: 1.5px solid var(--gold);
+			border-radius: var(--radius);
+			content: '';
+		}
+		.welcome-image {
+			position: relative;
+			height: 450px;
+			border-radius: var(--radius);
+			background: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=78') center/cover;
+			box-shadow: var(--shadow-md);
+		}
+		.image-label {
+			position: absolute;
+			right: 16px;
+			bottom: 16px;
+			padding: 10px 16px;
+			border-radius: 999px;
+			background: var(--forest);
+			color: #f3d9a4;
+			font-size: .68rem;
+			font-weight: 700;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+		}
+		.welcome-text { color: var(--muted); font-size: 1.02rem; }
+		.welcome-highlights {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 12px;
+			margin: 26px 0 0;
+			padding: 0;
+			list-style: none;
+		}
+		.welcome-highlights li {
+			padding: 12px 14px;
+			border-radius: 12px;
+			background: var(--sand);
+			font-size: .84rem;
+			font-weight: 600;
+			color: var(--forest);
+		}
+
+		/* ---------- STAY / ROOMS (WARM SAND) ---------- */
+		.stay { padding: 105px 0; background: var(--sand); }
+		.section-heading {
+			display: flex;
+			align-items: end;
+			justify-content: space-between;
+			gap: 24px;
+			margin-bottom: 38px;
+		}
+		.tabs {
+			display: inline-flex;
+			gap: 8px;
+			padding: 6px;
+			border-radius: 999px;
+			background: #fff;
+			box-shadow: var(--shadow-sm);
+			margin-bottom: 34px;
+			overflow-x: auto;
+			max-width: 100%;
+		}
+		.tab-button {
+			border: 0;
+			border-radius: 999px;
+			padding: 10px 20px;
+			background: transparent;
+			color: var(--muted);
+			font-size: .78rem;
+			font-weight: 700;
+			letter-spacing: .06em;
+			text-transform: uppercase;
+			white-space: nowrap;
+			transition: background .2s, color .2s;
+		}
+		.tab-button.active { background: var(--forest); color: #fff; }
+		.tab-panel { display: none; }
+		.tab-panel.active { display: block; animation: fadeUp .4s ease both; }
+		.dining-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+		.rooms-panel.active { display: grid; gap: 22px; }
+		.room-row {
+			display: grid;
+			grid-template-columns: 1.05fr .95fr;
+			min-height: 350px;
+			border-radius: var(--radius);
+			overflow: hidden;
+			background: #fff;
+			border: 1px solid var(--line);
+			box-shadow: var(--shadow-sm);
+			cursor: pointer;
+			transition: transform .25s, box-shadow .25s;
+		}
+		.room-row:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+		.room-row:nth-child(even) { grid-template-columns: .95fr 1.05fr; }
+		.room-row:nth-child(even) .room-visual { order: 2; }
+		.room-visual { position: relative; min-height: 340px; overflow: hidden; }
+		.room-visual .card-image { position: absolute; inset: 0; background-position: center; background-size: cover; transition: transform .6s; }
+		.room-row:hover .card-image { transform: scale(1.05); }
+		.room-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 54px); }
+		.room-copy h3 { margin: 10px 0 10px; color: var(--forest); font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+		.room-copy p { max-width: 400px; color: var(--muted); }
+		.room-meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin: 16px 0 24px;
+		}
+		.room-meta span {
+			padding: 5px 11px;
+			border-radius: 999px;
+			background: var(--sage);
+			color: var(--forest);
+			font-size: .69rem;
+			font-weight: 700;
+			letter-spacing: .06em;
+			text-transform: uppercase;
+		}
+		.room-link {
+			align-self: start;
+			padding: 11px 20px;
+			border-radius: 999px;
+			border: 1px solid var(--gold);
+			background: transparent;
+			color: var(--forest);
+			font-size: .76rem;
+			font-weight: 700;
+			letter-spacing: .08em;
+			text-transform: uppercase;
+			transition: background .2s, color .2s;
+		}
+		.room-row:hover .room-link { background: var(--gold); color: #fff; }
+
+		.card {
+			position: relative;
+			min-height: 370px;
+			border-radius: var(--radius);
+			overflow: hidden;
+			background: var(--forest);
+			color: #fff;
+			box-shadow: var(--shadow-sm);
+		}
+		.card-image { position: absolute; inset: 0; background-position: center; background-size: cover; transition: transform .6s; }
+		.card:hover .card-image { transform: scale(1.06); }
+		.card-image:after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,28,22,.88), transparent 68%); content: ''; }
+		.card-content { position: absolute; right: 24px; bottom: 24px; left: 24px; }
+		.card-content h3 { margin-bottom: 6px; font-size: 1.55rem; }
+		.card-content p { margin-bottom: 0; color: rgba(255,255,255,.78); font-size: .86rem; }
+		.card-tag {
+			position: absolute;
+			top: 16px;
+			left: 16px;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: var(--gold);
+			color: #fff;
+			font-size: .62rem;
+			font-weight: 700;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+		}
+
+		/* ---------- FACILITIES (SOFT SAGE - SEGREGATED) ---------- */
+		.facilities { padding: 105px 0; background: var(--sage); }
+		.facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+		.facility {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			border-radius: var(--radius);
+			overflow: hidden;
+			background: #fff;
+			border: 1px solid rgba(15, 61, 51, .12);
+			box-shadow: var(--shadow-sm);
+			cursor: pointer;
+			transition: transform .25s, box-shadow .25s;
+		}
+		.facility:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+		.facility-media {
+			position: relative;
+			height: 230px;
+			overflow: hidden;
+			background-position: center;
+			background-size: cover;
+			transition: transform .6s;
+		}
+		.facility:hover .facility-media { transform: scale(1.06); }
+		.facility-tag {
+			position: absolute;
+			z-index: 2;
+			top: 14px;
+			left: 14px;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: rgba(15, 61, 51, .88);
+			color: #f6dca4;
+			font-size: .63rem;
+			font-weight: 700;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+			backdrop-filter: blur(4px);
+		}
+		.facility-body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+		.facility-body h3 { margin-bottom: 8px; color: var(--forest); font-size: 1.65rem; }
+		.facility-body p { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+		.facility-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 20px; padding: 0; list-style: none; }
+		.facility-list li {
+			padding: 5px 10px;
+			border-radius: 8px;
+			background: var(--sand);
+			color: var(--forest);
+			font-size: .64rem;
+			font-weight: 700;
+			letter-spacing: .08em;
+			text-transform: uppercase;
+		}
+		.facility-cta {
+			margin-top: auto;
+			display: inline-flex;
+			align-items: center;
+			justify-content: space-between;
+			padding-top: 14px;
+			border-top: 1px solid var(--line);
+			color: var(--gold);
+			font-size: .76rem;
+			font-weight: 700;
+			letter-spacing: .08em;
+			text-transform: uppercase;
+		}
+
+		/* ---------- EXPERIENCE (WHITE) ---------- */
+		.experience { padding: 110px 0; background: #fff; }
+		.experience-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(36px, 7vw, 84px); align-items: center; }
+		.experience-photo {
+			min-height: 520px;
+			border-radius: var(--radius);
+			background: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=78') center/cover;
+			box-shadow: var(--shadow-md);
+		}
+		.experience-list { margin: 30px 0 0; padding: 0; list-style: none; }
+		.experience-list li {
+			display: flex;
+			gap: 16px;
+			padding: 18px;
+			margin-bottom: 12px;
+			border-radius: 14px;
+			background: var(--sand);
+			border: 1px solid var(--line);
+		}
+		.number {
+			display: grid;
+			place-items: center;
+			width: 38px;
+			height: 38px;
+			border-radius: 50%;
+			background: var(--forest);
+			color: #f3d9a4;
+			font: 600 .9rem 'Playfair Display', serif;
+			flex-shrink: 0;
+		}
+		.experience-list h3 { margin: 0 0 4px; font-family: 'DM Sans', sans-serif; font-size: .98rem; }
+		.experience-list p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+		/* ---------- STATS ---------- */
+		.stats { background: linear-gradient(135deg, #0d3128, #174f40); color: #fff; }
+		.stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); padding: 60px 0; }
+		.stat { padding: 0 20px; border-right: 1px solid rgba(255,255,255,.16); text-align: center; }
+		.stat:last-child { border: 0; }
+		.stat strong { display: block; color: #f0ce89; font: 600 3.2rem 'Playfair Display', serif; }
+		.stat span { color: rgba(255,255,255,.75); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+		/* ---------- LOCATION ---------- */
+		.location { display: grid; grid-template-columns: 1fr 1fr; min-height: 400px; background: var(--sand); }
+		.location-map {
+			background: linear-gradient(rgba(15,61,51,.15), rgba(15,61,51,.15)), url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1100&q=78') center/cover;
+			min-height: 320px;
+		}
+		.location-copy {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding: clamp(36px, 6vw, 84px);
+			background: var(--gold);
+			color: #fff;
+		}
+		.location-copy h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); }
+		.location-copy p { max-width: 380px; color: rgba(255,255,255,.9); }
+		.location-copy .btn { align-self: start; margin-top: 14px; background: var(--forest); color: #fff; }
+
+		/* ---------- BOOKING CTA (LIGHT BENTO) ---------- */
+		.booking-page { padding: 105px 0; background: #fff; }
+		.booking-layout {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 28px;
+			align-items: stretch;
+		}
+		.booking-left {
+			padding: clamp(28px, 4vw, 48px);
+			border-radius: var(--radius);
+			background: var(--sand);
+			border: 1px solid var(--line);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+		.booking-right {
+			padding: clamp(28px, 4vw, 48px);
+			border-radius: var(--radius);
+			background: var(--forest);
+			color: #fff;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			box-shadow: var(--shadow-md);
+		}
+		.booking-right h3 { margin: 10px 0 10px; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+		.booking-right p { color: rgba(255,255,255,.78); font-size: .94rem; }
+		.booking-perks { margin: 20px 0 28px; padding: 0; list-style: none; }
+		.booking-perks li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.88); font-size: .88rem; }
+		.booking-perks li:before { color: var(--gold-light); content: '◆'; font-size: .5rem; line-height: 2.2; }
+
+		/* ---------- REVIEWS (LINEN) ---------- */
+		.reviews-page { padding: 105px 0; background: var(--linen); }
+		.reviews-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+		.rating-summary {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 16px 22px;
+			border-radius: var(--radius);
+			background: #fff;
+			box-shadow: var(--shadow-sm);
+		}
+		.rating-score { color: var(--forest); font: 600 3rem 'Playfair Display', serif; line-height: 1; }
+		.stars { color: var(--gold); letter-spacing: .08em; }
+		.rating-summary small { display: block; color: var(--muted); font-size: .72rem; }
+		.review-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+		.review-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+		.review-card {
+			padding: 26px;
+			border-radius: var(--radius);
+			background: #fff;
+			border: 1px solid var(--line);
+			box-shadow: var(--shadow-sm);
+		}
+		.review-card:nth-child(3) { grid-column: 1 / -1; }
+		.review-card p { color: var(--muted); font-family: 'Playfair Display', serif; font-size: 1.12rem; }
+		.review-card footer { padding: 0; background: none; color: var(--ink); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+		.review-card footer span { color: var(--muted); font-weight: 400; }
+		.feedback-form {
+			padding: 30px;
+			border-radius: var(--radius);
+			background: var(--forest);
+			color: #fff;
+			box-shadow: var(--shadow-md);
+		}
+		.feedback-form h3 { margin-bottom: 6px; font-size: 1.75rem; }
+		.feedback-form > p { color: rgba(255,255,255,.7); font-size: .84rem; }
+		.feedback-form .field label { color: rgba(255,255,255,.72); }
+		.feedback-form .field input,
+		.feedback-form .field textarea { background: rgba(255,255,255,.96); }
+		.rating-picker { display: flex; gap: 7px; margin: 3px 0 16px; }
+		.rating-star { border: 0; padding: 0; background: none; color: rgba(255,255,255,.35); font-size: 1.55rem; }
+		.rating-star.selected, .rating-star:hover { color: var(--gold-light); }
+		.feedback-form .btn { margin-top: 10px; background: var(--gold); color: #fff; }
+
+		/* ---------- SOCIAL (WARM SAND) ---------- */
+		.social-section { padding: 100px 0; background: var(--sand); }
+		.social-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+		.social-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+		.social-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 12px 20px;
+			border-radius: 999px;
+			border: 1px solid var(--line);
+			background: #fff;
+			font-size: .76rem;
+			font-weight: 700;
+			letter-spacing: .08em;
+			text-transform: uppercase;
+			box-shadow: var(--shadow-sm);
+			transition: transform .22s, background .22s, color .22s;
+		}
+		.social-btn:hover { transform: translateY(-3px); background: var(--forest); color: #fff; }
+		.social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+		.insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+		.insta-tile {
+			position: relative;
+			aspect-ratio: 1 / 1;
+			border-radius: 14px;
+			overflow: hidden;
+			background-position: center;
+			background-size: cover;
+		}
+		.insta-tile:after {
+			position: absolute;
+			inset: 0;
+			background: rgba(10,32,26,0);
+			transition: background .25s;
+			content: '';
+		}
+		.insta-tile:hover:after { background: rgba(10,32,26,.55); }
+		.insta-tile span {
+			position: absolute;
+			z-index: 2;
+			inset: 0;
+			display: grid;
+			place-items: center;
+			color: #fff;
+			font-size: .68rem;
+			font-weight: 700;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+			opacity: 0;
+			transition: opacity .25s;
+		}
+		.insta-tile:hover span { opacity: 1; }
+
+		/* ---------- FOOTER ---------- */
+		footer { padding: 56px 0 26px; background: #0b2620; color: #fff; }
+		.footer-main { display: flex; justify-content: space-between; gap: 44px; padding-bottom: 44px; }
+		.footer-main p { max-width: 300px; margin-top: 14px; color: rgba(255,255,255,.62); font-size: .88rem; }
+		.footer-links { display: flex; gap: 60px; }
+		.footer-links h3 { margin-bottom: 14px; font-family: 'DM Sans', sans-serif; font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
+		.footer-links a { display: block; margin-bottom: 8px; color: rgba(255,255,255,.7); font-size: .85rem; }
+		.footer-links a:hover { color: #fff; }
+		.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+		.footer-social a {
+			display: grid;
+			place-items: center;
+			width: 38px;
+			height: 38px;
+			border-radius: 50%;
+			border: 1px solid rgba(255,255,255,.24);
+			color: #fff;
+			transition: background .2s, border-color .2s;
+		}
+		.footer-social a:hover { background: var(--gold); border-color: var(--gold); }
+		.footer-social svg { width: 16px; height: 16px; fill: currentColor; }
+		.footer-bottom { display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.48); font-size: .72rem; }
+
+		/* ---------- FLOATING BOOK BUTTON ---------- */
+		.fab-book {
+			position: fixed;
+			z-index: 30;
+			right: 20px;
+			bottom: 20px;
+			padding: 14px 24px;
+			border: 0;
+			border-radius: 999px;
+			background: var(--gold);
+			color: #fff;
+			font-size: .74rem;
+			font-weight: 700;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+			box-shadow: 0 14px 34px rgba(200, 146, 62, .45);
+			transition: transform .22s, background .22s;
+		}
+		.fab-book:hover { transform: translateY(-3px); background: #b58131; }
+
+		/* =========================================================
+		   FULL-SCREEN DETAIL & BOOKING OVERLAYS (NO SMALL POPUP)
+		   ========================================================= */
+		dialog.fullscreen-dialog {
+			position: fixed;
+			inset: 0;
+			width: 100vw;
+			height: 100vh;
+			max-width: 100vw;
+			max-height: 100vh;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			background: var(--paper);
+			color: var(--ink);
+			overflow: hidden;
+			z-index: 100;
+		}
+		dialog.fullscreen-dialog::backdrop {
+			background: rgba(9, 27, 22, .85);
+		}
+		dialog.fullscreen-dialog[open] {
+			display: flex;
+			flex-direction: column;
+			animation: screenIn .28s ease both;
+		}
+
+		/* Big Top-Left Close Button */
+		.screen-close {
+			position: fixed;
+			top: 18px;
+			left: 18px;
+			z-index: 120;
+			width: 54px;
+			height: 54px;
+			border-radius: 50%;
+			border: 2px solid rgba(255,255,255,.9);
+			background: var(--forest);
+			color: #fff;
+			font-size: 2rem;
+			line-height: 1;
+			display: grid;
+			place-items: center;
+			box-shadow: 0 10px 28px rgba(0,0,0,.25);
+			transition: transform .2s, background .2s;
+		}
+		.screen-close:hover { transform: scale(1.08); background: var(--gold); border-color: #fff; }
+
+		/* Detail Full Screen Layout */
+		.detail-split {
+			display: grid;
+			grid-template-columns: 1.12fr .88fr;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+		}
+		.detail-gallery-pane {
+			display: flex;
+			flex-direction: column;
+			background: #0b241e;
+			height: 100%;
+			padding: 84px 24px 24px 24px;
+		}
+		.gallery-main {
+			position: relative;
+			flex: 1;
+			min-height: 260px;
+			border-radius: 16px;
+			background-position: center;
+			background-size: cover;
+			overflow: hidden;
+			transition: background-image .3s ease;
+		}
+		.gallery-arrow {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 48px;
+			height: 48px;
+			border-radius: 50%;
+			border: 1px solid rgba(255,255,255,.55);
+			background: rgba(10, 28, 23, .55);
+			color: #fff;
+			font-size: 1.5rem;
+			display: grid;
+			place-items: center;
+			backdrop-filter: blur(4px);
+			transition: background .2s;
+		}
+		.gallery-arrow:hover { background: var(--gold); border-color: var(--gold); }
+		.gallery-arrow.prev { left: 16px; }
+		.gallery-arrow.next { right: 16px; }
+		.gallery-counter {
+			position: absolute;
+			right: 16px;
+			bottom: 16px;
+			padding: 6px 13px;
+			border-radius: 999px;
+			background: rgba(10, 28, 23, .72);
+			color: #fff;
+			font-size: .7rem;
+			font-weight: 700;
+			letter-spacing: .1em;
+		}
+		.gallery-thumbs {
+			display: flex;
+			gap: 10px;
+			margin-top: 14px;
+			overflow-x: auto;
+			padding-bottom: 4px;
+		}
+		.gallery-thumb {
+			flex: 0 0 96px;
+			height: 68px;
+			border-radius: 10px;
+			border: 2px solid transparent;
+			background-position: center;
+			background-size: cover;
+			opacity: .55;
+			transition: opacity .2s, border-color .2s;
+		}
+		.gallery-thumb:hover { opacity: .85; }
+		.gallery-thumb.active { opacity: 1; border-color: var(--gold); }
+
+		.detail-info-pane {
+			height: 100%;
+			overflow-y: auto;
+			padding: clamp(70px, 7vw, 86px) clamp(24px, 5vw, 64px) 48px;
+			background: #fff;
+		}
+		.detail-info-pane h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--forest); }
+		.detail-desc { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
+		.detail-price { color: var(--gold); font: 600 1.35rem 'Playfair Display', serif; margin-bottom: 18px; }
+		.detail-list {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px 18px;
+			margin: 18px 0 28px;
+			padding: 20px 0;
+			border-top: 1px solid var(--line);
+			border-bottom: 1px solid var(--line);
+			color: var(--ink);
+			font-size: .88rem;
+		}
+		.detail-list span:before { margin-right: 7px; color: var(--gold); content: '◆'; font-size: .45rem; vertical-align: middle; }
+		.detail-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+		/* Booking Full Screen Layout */
+		.booking-screen-grid {
+			display: grid;
+			grid-template-columns: .85fr 1.15fr;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			background: #fff;
+		}
+		.booking-summary-pane {
+			background: var(--forest);
+			color: #fff;
+			padding: 92px 36px 36px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			overflow-y: auto;
+		}
+		.booking-summary-preview {
+			height: 220px;
+			border-radius: 16px;
+			background-position: center;
+			background-size: cover;
+			margin-bottom: 22px;
+			box-shadow: 0 14px 34px rgba(0,0,0,.28);
+		}
+		.booking-summary-pane h3 { margin: 8px 0 8px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+		.booking-summary-pane p { color: rgba(255,255,255,.78); font-size: .92rem; }
+		.booking-form-pane {
+			height: 100%;
+			overflow-y: auto;
+			padding: 92px clamp(24px, 5vw, 60px) 48px;
+			background: var(--sand);
+		}
+		.booking-form-pane h2 { margin: 6px 0 10px; font-size: clamp(1.9rem, 3.5vw, 2.8rem); color: var(--forest); }
+		.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+		.field { display: flex; flex-direction: column; gap: 6px; }
+		.field.full { grid-column: 1 / -1; }
+		.field label { color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+		.field input,
+		.field select,
+		.field textarea {
+			width: 100%;
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 13px 14px;
+			outline: 0;
+			background: #fff;
+			color: var(--ink);
+			font: .92rem 'DM Sans', sans-serif;
+		}
+		.field textarea { min-height: 90px; resize: vertical; }
+		.field input:focus,
+		.field select:focus,
+		.field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200, 146, 62, .16); }
+		.form-submit { margin-top: 22px; border: 0; }
+		.form-success {
+			display: none;
+			margin-top: 18px;
+			padding: 16px 18px;
+			border-radius: 12px;
+			background: #dff3e8;
+			color: #0f5132;
+			font-size: .9rem;
+			font-weight: 600;
+		}
+		.form-success.show { display: block; }
+
+		.reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+		.reveal.is-visible { opacity: 1; transform: none; }
+		[id] { scroll-margin-top: 84px; }
+		@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+		@keyframes screenIn { from { opacity: 0; transform: scale(.99); } to { opacity: 1; transform: none; } }
+
+		/* ---------- RESPONSIVE ---------- */
+		@media (max-width: 960px) {
+			.welcome, .experience-grid, .booking-layout, .review-layout, .location { grid-template-columns: 1fr; }
+			.facilities-grid, .dining-grid { grid-template-columns: 1fr 1fr; }
+			.detail-split, .booking-screen-grid { grid-template-columns: 1fr; overflow-y: auto; height: 100%; }
+			.detail-gallery-pane { height: 46vh; padding: 76px 16px 16px; }
+			.detail-info-pane { height: auto; overflow: visible; padding: 24px 20px 48px; }
+			.booking-summary-pane { padding: 78px 20px 24px; }
+			.booking-form-pane { height: auto; overflow: visible; padding: 24px 20px 48px; }
+		}
+
+		@media (max-width: 760px) {
+			.shell, .hero-content { width: min(100% - 32px, 1200px); }
+			.header-inner { min-height: 66px; }
+			.menu-toggle { display: block; }
+			.main-nav {
+				display: none;
+				position: absolute;
+				top: 66px;
+				right: 12px;
+				left: 12px;
+				flex-direction: column;
+				align-items: stretch;
+				gap: 0;
+				padding: 10px 16px 16px;
+				border-radius: 16px;
+				background: var(--forest);
+				color: #fff;
+				box-shadow: var(--shadow-md);
+			}
+			.main-nav.is-open { display: flex; }
+			.main-nav a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+			.hero { min-height: 640px; }
+			.hero h1 { font-size: clamp(2.7rem, 13vw, 4.2rem); }
+			.welcome, .experience, .stay, .facilities, .booking-page, .reviews-page, .social-section { padding: 72px 0; }
+			.welcome-image { height: 310px; }
+			.room-row, .room-row:nth-child(even) { grid-template-columns: 1fr; }
+			.room-row:nth-child(even) .room-visual { order: initial; }
+			.room-visual { min-height: 240px; }
+			.facilities-grid, .dining-grid, .review-list { grid-template-columns: 1fr; }
+			.review-card:nth-child(3) { grid-column: auto; }
+			.stats-inner { grid-template-columns: repeat(2, 1fr); gap: 28px 0; }
+			.stat:nth-child(2) { border: 0; }
+			.stat strong { font-size: 2.4rem; }
+			.footer-main, .footer-bottom, .reviews-header, .social-head, .section-heading { display: block; }
+			.footer-links { gap: 30px; margin-top: 28px; }
+			.footer-bottom span { display: block; margin-top: 8px; }
+			.form-grid { grid-template-columns: 1fr; }
+			.field.full { grid-column: auto; }
+			.insta-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+			.hero-controls { right: 16px; bottom: 18px; }
+			.screen-close { width: 48px; height: 48px; font-size: 1.75rem; top: 12px; left: 12px; }
+			.detail-list { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="shell header-inner">
+			<a class="brand" href="#top" aria-label="Hotel Ramayana home">
+				<span class="brand-mark">R</span>
+				<span class="brand-name">Hotel Ramayana<small>Ambikapur</small></span>
+			</a>
+			<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+			<nav class="main-nav" aria-label="Main navigation">
+				<a href="#stay">Stay</a>
+				<a href="#facilities">Facilities</a>
+				<a href="#experience">Experience</a>
+				<a href="#location">Location</a>
+				<a href="#reviews">Guestbook</a>
+				<a class="nav-accent" href="#booking" data-open-booking>Reserve</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="top">
+		<!-- HERO -->
+		<section class="hero">
+			<div class="hero-slides" aria-hidden="true">
+				<div class="hero-slide active"></div>
+				<div class="hero-slide"></div>
+				<div class="hero-slide"></div>
+			</div>
+			<div class="hero-content reveal">
+				<div class="hero-badge">A timeless stay in Surguja</div>
+				<h1>Stay close to what matters.</h1>
+				<p class="hero-copy">A considered hotel in the heart of Ambikapur, where warm hospitality, rooftop sunsets and quiet comfort meet.</p>
+				<div class="hero-actions">
+					<a class="btn btn-light" href="#stay">Explore rooms <span class="btn-arrow">↓</span></a>
+					<button class="btn btn-gold" type="button" data-open-booking>Book now <span class="btn-arrow">↗</span></button>
+				</div>
+			</div>
+			<div class="hero-controls" aria-label="Hero slideshow controls">
+				<button class="slide-arrow" data-slide-direction="previous" aria-label="Previous slide">←</button>
+				<div class="slide-dots">
+					<button class="slide-dot active" data-slide="0" aria-label="Show slide 1"></button>
+					<button class="slide-dot" data-slide="1" aria-label="Show slide 2"></button>
+					<button class="slide-dot" data-slide="2" aria-label="Show slide 3"></button>
+				</div>
+				<button class="slide-arrow" data-slide-direction="next" aria-label="Next slide">→</button>
+			</div>
+		</section>
+
+		<!-- WELCOME -->
+		<section class="shell welcome reveal" id="about">
+			<div class="welcome-image-wrap">
+				<div class="welcome-image"><span class="image-label">Since 2008</span></div>
+			</div>
+			<div>
+				<div class="eyebrow">Welcome to Hotel Ramayana</div>
+				<h2>A familiar kind of luxury.</h2>
+				<p class="welcome-text">From the first cup of chai to the last light over the city, every detail at Hotel Ramayana is shaped around feeling at ease. Come for the central address. Stay for the small, thoughtful touches.</p>
+				<ul class="welcome-highlights">
+					<li>✦ Central Ambikapur location</li>
+					<li>✦ Swimming pool &amp; sun deck</li>
+					<li>✦ Rooftop café with skyline views</li>
+					<li>✦ 3 flexible banquet halls</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- STAY / ROOMS (Check availability removed) -->
+		<section class="stay" id="stay">
+			<div class="shell tab-panel-wrap reveal">
+				<div class="section-heading">
+					<div>
+						<div class="eyebrow">Find your pace</div>
+						<h2>Rooms with room to breathe.</h2>
+					</div>
+				</div>
+				<div class="tabs" role="tablist" aria-label="Hotel offerings">
+					<button class="tab-button active" data-tab="rooms-panel" role="tab" aria-selected="true">Rooms &amp; suites</button>
+					<button class="tab-button" data-tab="dining-panel" role="tab" aria-selected="false">Dine with us</button>
+					<button class="tab-button" data-tab="events-panel" role="tab" aria-selected="false">Gatherings</button>
+				</div>
+
+				<div class="tab-panel rooms-panel active" id="rooms-panel" role="tabpanel">
+					<article class="room-row" data-detail-key="moti-suite">
+						<div class="room-visual">
+							<div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=75')"></div>
+							<span class="card-tag">Signature stay</span>
+						</div>
+						<div class="room-copy">
+							<div class="eyebrow">From ₹4,900 per night</div>
+							<h3>The Hotel Ramayana Suite</h3>
+							<p>Space, sunlight, and a little more time. Our most generous room is made for long mornings and unhurried evenings.</p>
+							<div class="room-meta"><span>2 guests</span><span>52 m²</span><span>City view</span></div>
+							<button class="room-link" type="button">View room details ↗</button>
+						</div>
+					</article>
+
+					<article class="room-row" data-detail-key="garden-deluxe">
+						<div class="room-visual">
+							<div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=75')"></div>
+							<span class="card-tag">Most loved</span>
+						</div>
+						<div class="room-copy">
+							<div class="eyebrow">From ₹3,600 per night</div>
+							<h3>Garden Deluxe</h3>
+							<p>Quiet corners for a restful night, with natural light, soft textures, and the garden just beyond your window.</p>
+							<div class="room-meta"><span>2 guests</span><span>34 m²</span><span>Garden view</span></div>
+							<button class="room-link" type="button">View room details ↗</button>
+						</div>
+					</article>
+
+					<article class="room-row" data-detail-key="classic-room">
+						<div class="room-visual">
+							<div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=75')"></div>
+							<span class="card-tag">Easy city stay</span>
+						</div>
+						<div class="room-copy">
+							<div class="eyebrow">From ₹2,800 per night</div>
+							<h3>Classic Room</h3>
+							<p>Everything you need, nothing you don't. A polished, comfortable base for exploring Ambikapur.</p>
+							<div class="room-meta"><span>2 guests</span><span>26 m²</span><span>City access</span></div>
+							<button class="room-link" type="button">View room details ↗</button>
+						</div>
+					</article>
+				</div>
+
+				<div class="tab-panel" id="dining-panel" role="tabpanel">
+					<div class="dining-grid">
+						<article class="card"><div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=800&q=75')"></div><span class="card-tag">All day</span><div class="card-content"><h3>The Courtyard</h3><p>Local ingredients, generous plates.</p></div></article>
+						<article class="card"><div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=75')"></div><span class="card-tag">7am — 11pm</span><div class="card-content"><h3>Chai Room</h3><p>Slow pours and good conversations.</p></div></article>
+						<article class="card"><div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=75')"></div><span class="card-tag">Private dining</span><div class="card-content"><h3>Table 12</h3><p>A private table for your special evening.</p></div></article>
+					</div>
+				</div>
+
+				<div class="tab-panel" id="events-panel" role="tabpanel">
+					<div class="dining-grid">
+						<article class="card"><div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=75')"></div><span class="card-tag">Up to 150 guests</span><div class="card-content"><h3>The Grand Hall</h3><p>Make a meaningful moment of it.</p></div></article>
+						<article class="card"><div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=75')"></div><span class="card-tag">Up to 35 guests</span><div class="card-content"><h3>The Boardroom</h3><p>Bright thinking starts here.</p></div></article>
+						<article class="card"><div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=75')"></div><span class="card-tag">Open air</span><div class="card-content"><h3>The Terrace</h3><p>Celebrations beneath the open sky.</p></div></article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- FACILITIES (CLICKABLE CARDS -> FULL SCREEN MULTI-IMAGE DETAIL + BOOKING) -->
+		<section class="facilities" id="facilities">
+			<div class="shell reveal">
+				<div class="section-heading">
+					<div>
+						<div class="eyebrow">Beyond the room</div>
+						<h2>Days that feel like a holiday.</h2>
+					</div>
+					<p class="section-intro">Click any card below to open full-screen photo gallery and book directly.</p>
+				</div>
+				<div class="facilities-grid">
+
+					<article class="facility" data-detail-key="swimming-pool" tabindex="0">
+						<div class="facility-media" style="background-image:url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=75')">
+							<span class="facility-tag">Open 6am — 9pm</span>
+						</div>
+						<div class="facility-body">
+							<h3>Swimming Pool</h3>
+							<p>An open-air pool with a sun deck, loungers, and a shallow section that keeps the little ones happy.</p>
+							<ul class="facility-list"><li>Outdoor</li><li>Sun deck</li><li>Towels provided</li></ul>
+							<div class="facility-cta"><span>View gallery &amp; book pool</span><span>↗</span></div>
+						</div>
+					</article>
+
+					<article class="facility" data-detail-key="rooftop-cafe" tabindex="0">
+						<div class="facility-media" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=75')">
+							<span class="facility-tag">5pm — 11pm</span>
+						</div>
+						<div class="facility-body">
+							<h3>Rooftop Café</h3>
+							<p>Skyline views, cold coffee and warm conversations. Our rooftop is where the city slows down with you.</p>
+							<ul class="facility-list"><li>Skyline view</li><li>Live music</li><li>Late night bites</li></ul>
+							<div class="facility-cta"><span>View gallery &amp; reserve table</span><span>↗</span></div>
+						</div>
+					</article>
+
+					<article class="facility" data-detail-key="banquet-halls" tabindex="0">
+						<div class="facility-media" style="background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=75')">
+							<span class="facility-tag">Up to 300 guests</span>
+						</div>
+						<div class="facility-body">
+							<h3>Banquet Halls</h3>
+							<p>Weddings, receptions, conferences and birthdays — three flexible halls with in-house catering and décor.</p>
+							<ul class="facility-list"><li>3 halls</li><li>In-house catering</li><li>Valet parking</li></ul>
+							<div class="facility-cta"><span>View gallery &amp; book hall</span><span>↗</span></div>
+						</div>
+					</article>
+
+				</div>
+			</div>
+		</section>
+
+		<!-- EXPERIENCE -->
+		<section class="shell experience" id="experience">
+			<div class="experience-grid reveal">
+				<div class="experience-photo"></div>
+				<div>
+					<div class="eyebrow">The Hotel Ramayana feeling</div>
+					<h2>Come as you are. Leave lighter.</h2>
+					<p class="section-intro">There is no script for a good stay. Just warm service, unhurried spaces, and a team who knows when a little extra care makes all the difference.</p>
+					<ul class="experience-list">
+						<li><span class="number">01</span><div><h3>Central, never hectic</h3><p>Minutes from Ambikapur's markets, station, and everyday energy.</p></div></li>
+						<li><span class="number">02</span><div><h3>Thoughtful by default</h3><p>Simple comforts, dependable Wi-Fi, and a team that remembers.</p></div></li>
+						<li><span class="number">03</span><div><h3>Made for togetherness</h3><p>Spaces that bring family, friends, and colleagues around one table.</p></div></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- STATS -->
+		<section class="stats" aria-label="Hotel statistics">
+			<div class="shell stats-inner">
+				<div class="stat"><strong data-count="16">0</strong><span>Years of welcome</span></div>
+				<div class="stat"><strong data-count="42">0</strong><span>Rooms &amp; suites</span></div>
+				<div class="stat"><strong data-count="4">0</strong><span>Event spaces</span></div>
+				<div class="stat"><strong data-count="98">0</strong><span>Guest satisfaction</span></div>
+			</div>
+		</section>
+
+		<!-- LOCATION -->
+		<section class="location" id="location">
+			<div class="location-map"></div>
+			<div class="location-copy">
+				<div class="eyebrow" style="color:#fff;">Your next stop</div>
+				<h2>Right where Ambikapur happens.</h2>
+				<p>Near the city centre, easy to find, and close to the places that make your visit yours.</p>
+				<a class="btn" href="https://maps.google.com/?q=Ambikapur,Chhattisgarh" target="_blank" rel="noreferrer">Open in maps <span class="btn-arrow">↗</span></a>
+			</div>
+		</section>
+
+		<!-- BOOKING CTA -->
+		<section class="booking-page" id="booking">
+			<div class="shell booking-layout reveal">
+				<div class="booking-left">
+					<div class="eyebrow">Your stay, made personal</div>
+					<h2>Reserve your room.</h2>
+					<p class="section-intro">Tell us when you are coming and we will prepare a considered stay around you. No rush, no noise, just the details that matter.</p>
+				</div>
+				<div class="booking-right">
+					<div class="eyebrow" style="color:var(--gold-light);">Direct booking</div>
+					<h3>Book your stay</h3>
+					<p>Open the full-screen booking form, pick your dates and room, and our team will take it from there.</p>
+					<ul class="booking-perks">
+						<li>Best rate guaranteed on direct bookings</li>
+						<li>Complimentary breakfast for two</li>
+						<li>Free cancellation up to 48 hours before arrival</li>
+						<li>Airport &amp; station pick-up on request</li>
+					</ul>
+					<div>
+						<button class="btn btn-gold" type="button" data-open-booking>Book now <span class="btn-arrow">↗</span></button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- REVIEWS -->
+		<section class="reviews-page" id="reviews">
+			<div class="shell reveal">
+				<div class="reviews-header">
+					<div>
+						<div class="eyebrow">The guestbook</div>
+						<h2>Good stays are better shared.</h2>
+						<p class="section-intro">A few words from people who have made Hotel Ramayana part of their Ambikapur story.</p>
+					</div>
+					<div class="rating-summary">
+						<strong class="rating-score">4.8</strong>
+						<div>
+							<div class="stars" aria-label="4.8 out of 5 stars">★★★★★</div>
+							<small>Based on 184 guest reviews</small>
+						</div>
+					</div>
+				</div>
+				<div class="review-layout">
+					<div class="review-list">
+						<article class="review-card"><div class="stars">★★★★★</div><p>“The kind of hospitality that makes a new city feel familiar within an hour.”</p><footer>Riya S. <span>· Mumbai</span></footer></article>
+						<article class="review-card"><div class="stars">★★★★★</div><p>“Beautiful rooms, thoughtful staff, and the breakfast was a genuine highlight.”</p><footer>Arun K. <span>· Raipur</span></footer></article>
+						<article class="review-card"><div class="stars">★★★★★</div><p>“We hosted our family gathering here and every detail was handled with such grace.”</p><footer>Meera T. <span>· Ambikapur</span></footer></article>
+					</div>
+					<form class="feedback-form" id="feedback-form">
+						<div class="eyebrow">Your experience</div>
+						<h3>Leave a note.</h3>
+						<p>Your feedback helps us make the next stay even more thoughtful.</p>
+						<div class="field">
+							<label>Rate your stay</label>
+							<div class="rating-picker" role="radiogroup" aria-label="Rate your stay">
+								<button class="rating-star" type="button" data-rating="1" aria-label="1 star">★</button>
+								<button class="rating-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+								<button class="rating-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+								<button class="rating-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+								<button class="rating-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+							</div>
+						</div>
+						<div class="field"><label for="feedback-name">Name</label><input id="feedback-name" name="feedback-name" type="text" placeholder="Your name" required></div>
+						<div class="field"><label for="feedback-message">Your feedback</label><textarea id="feedback-message" name="feedback-message" placeholder="Tell us about your stay..." required></textarea></div>
+						<button class="btn" type="submit">Share feedback <span class="btn-arrow">↗</span></button>
+						<div class="form-success" id="feedback-success" role="status">Thank you for sharing your experience with us.</div>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<!-- SOCIAL -->
+		<section class="social-section" id="social">
+			<div class="shell reveal">
+				<div class="social-head">
+					<div>
+						<div class="eyebrow">Stay connected</div>
+						<h2>Follow the story.</h2>
+						<p class="section-intro">Behind the scenes, guest moments and quiet corners — shared daily on Instagram and Facebook.</p>
+					</div>
+					<div class="social-actions">
+						<a class="social-btn" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.94c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17-.21-.55-.47-.94-.88-1.35-.41-.41-.8-.67-1.35-.88-.41-.16-1.03-.35-2.17-.4-1.24-.06-1.59-.07-4.74-.07zm0 3.3a5.6 5.6 0 110 11.2 5.6 5.6 0 010-11.2zm0 1.94a3.66 3.66 0 100 7.32 3.66 3.66 0 000-7.32zm5.86-2.15a1.31 1.31 0 110 2.62 1.31 1.31 0 010-2.62z"/></svg>
+							Instagram
+						</a>
+						<a class="social-btn" href="https://www.facebook.com/hotelramayana" target="_blank" rel="noreferrer">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+							Facebook
+						</a>
+					</div>
+				</div>
+				<div class="insta-grid">
+					<a class="insta-tile" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" style="background-image:url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=500&q=70')"><span>View post</span></a>
+					<a class="insta-tile" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=70')"><span>View post</span></a>
+					<a class="insta-tile" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" style="background-image:url('https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=500&q=70')"><span>View post</span></a>
+					<a class="insta-tile" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" style="background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500&q=70')"><span>View post</span></a>
+					<a class="insta-tile" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" style="background-image:url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=500&q=70')"><span>View post</span></a>
+					<a class="insta-tile" href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=70')"><span>View post</span></a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- FOOTER -->
+	<footer id="contact">
+		<div class="shell">
+			<div class="footer-main">
+				<div>
+					<a class="brand" href="#top"><span class="brand-mark">R</span><span class="brand-name">Hotel Ramayana<small>Ambikapur</small></span></a>
+					<p>A warm, considered stay in the heart of Chhattisgarh.</p>
+					<div class="footer-social">
+						<a href="https://www.instagram.com/hotelramayana" target="_blank" rel="noreferrer" aria-label="Instagram">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.94c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17-.21-.55-.47-.94-.88-1.35-.41-.41-.8-.67-1.35-.88-.41-.16-1.03-.35-2.17-.4-1.24-.06-1.59-.07-4.74-.07zm0 3.3a5.6 5.6 0 110 11.2 5.6 5.6 0 010-11.2zm0 1.94a3.66 3.66 0 100 7.32 3.66 3.66 0 000-7.32zm5.86-2.15a1.31 1.31 0 110 2.62 1.31 1.31 0 010-2.62z"/></svg>
+						</a>
+						<a href="https://www.facebook.com/hotelramayana" target="_blank" rel="noreferrer" aria-label="Facebook">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+						</a>
+					</div>
+				</div>
+				<div class="footer-links">
+					<div><h3>Explore</h3><a href="#stay">Rooms</a><a href="#facilities">Facilities</a><a href="#experience">Our story</a><a href="#location">Find us</a></div>
+					<div><h3>Reach us</h3><a href="tel:+917742222222">+91 7742 222 222</a><a href="mailto:stay@hotelramayana.in">stay@hotelramayana.in</a><a href="#contact">Get directions</a></div>
+				</div>
+			</div>
+			<div class="footer-bottom"><span>© 2026 Hotel Ramayana</span><span>Made for memorable stays</span></div>
+		</div>
+	</footer>
+
+	<button class="fab-book" type="button" data-open-booking>Book now</button>
+
+	<!-- =========================================================
+	     FULL-SCREEN DETAIL VIEW (Rooms + Pool + Cafe + Banquet)
+	     ========================================================= -->
+	<dialog id="detail-screen" class="fullscreen-dialog">
+		<button class="screen-close" type="button" data-close-detail aria-label="Close details">×</button>
+		<div class="detail-split">
+			<div class="detail-gallery-pane">
+				<div class="gallery-main" id="detail-main-image">
+					<button class="gallery-arrow prev" type="button" data-gallery="prev" aria-label="Previous photo">‹</button>
+					<button class="gallery-arrow next" type="button" data-gallery="next" aria-label="Next photo">›</button>
+					<span class="gallery-counter" id="detail-counter">1 / 4</span>
+				</div>
+				<div class="gallery-thumbs" id="detail-thumbs"></div>
+			</div>
+			<div class="detail-info-pane">
+				<div class="eyebrow" id="detail-eyebrow">Room / Facility</div>
+				<h2 id="detail-title">Title</h2>
+				<p class="detail-desc" id="detail-desc"></p>
+				<div class="detail-price" id="detail-price"></div>
+				<div class="detail-list" id="detail-list"></div>
+				<div class="detail-actions">
+					<button class="btn btn-dark" type="button" id="detail-book-btn">Book now <span class="btn-arrow">↗</span></button>
+					<button class="btn btn-outline" type="button" data-close-detail>Back to website</button>
+				</div>
+			</div>
+		</div>
+	</dialog>
+
+	<!-- =========================================================
+	     FULL-SCREEN BOOKING FORM (Large Top-Left Close Button)
+	     ========================================================= -->
+	<dialog id="booking-modal" class="fullscreen-dialog">
+		<button class="screen-close" type="button" data-close-booking aria-label="Close booking form">×</button>
+		<div class="booking-screen-grid">
+			<div class="booking-summary-pane">
+				<div class="eyebrow" style="color:var(--gold-light);">Direct reservation</div>
+				<h3 id="booking-preview-title">Hotel Ramayana Stay</h3>
+				<div class="booking-summary-preview" id="booking-preview-image"></div>
+				<p id="booking-preview-desc">Share your details and our team will confirm your booking right away.</p>
+			</div>
+			<div class="booking-form-pane">
+				<div class="eyebrow">Book now</div>
+				<h2>Complete your details</h2>
+				<form id="booking-modal-form">
+					<div class="form-grid">
+						<div class="field full">
+							<label for="booking-type">Booking category *</label>
+							<select id="booking-type" name="booking-type" required>
+								<option value="Hotel Ramayana Suite">The Hotel Ramayana Suite (Room)</option>
+								<option value="Garden Deluxe">Garden Deluxe (Room)</option>
+								<option value="Classic Room">Classic Room</option>
+								<option value="Swimming Pool">Swimming Pool Booking</option>
+								<option value="Rooftop Cafe">Rooftop Café Table / Event</option>
+								<option value="Banquet Hall">Banquet Hall Booking</option>
+							</select>
+						</div>
+						<div class="field">
+							<label for="m-arrival" id="arrival-label">Check-in / Date *</label>
+							<input id="m-arrival" name="arrival" type="date" required>
+						</div>
+						<div class="field" id="departure-field">
+							<label for="m-departure">Check-out *</label>
+							<input id="m-departure" name="departure" type="date">
+						</div>
+						<div class="field">
+							<label for="m-guests">Guests *</label>
+							<select id="m-guests" name="guests" required>
+								<option value="">Select guests</option>
+								<option>1 guest</option>
+								<option>2 guests</option>
+								<option>3 guests</option>
+								<option>4+ guests</option>
+								<option>50 - 150 guests (Event)</option>
+								<option>150 - 300 guests (Banquet)</option>
+							</select>
+						</div>
+						<div class="field">
+							<label for="m-name">Your name *</label>
+							<input id="m-name" name="guest-name" type="text" placeholder="Full name" required>
+						</div>
+						<div class="field">
+							<label for="m-phone">Phone *</label>
+							<input id="m-phone" name="guest-phone" type="tel" placeholder="+91 98765 43210" required>
+						</div>
+						<div class="field full">
+							<label for="m-email">Email *</label>
+							<input id="m-email" name="guest-email" type="email" placeholder="you@example.com" required>
+						</div>
+						<div class="field full">
+							<label for="m-note">Special requests / Time slot</label>
+							<textarea id="m-note" name="booking-note" placeholder="Pool time slot, table preference, event details..."></textarea>
+						</div>
+					</div>
+					<button class="btn btn-dark form-submit" type="submit">Book now <span class="btn-arrow">↗</span></button>
+					<div class="form-success" id="booking-success" role="status">
+						✓ Booking request confirmed! We have saved your details and our team will call you shortly.
+					</div>
+				</form>
+			</div>
+		</div>
+	</dialog>
+
+	<script src="animate.js"></script>
+</body>
+</html>
